@@ -209,6 +209,9 @@
     .detail-button:hover, .back-button:hover { background: #d3e8ea; }
     .prog-card .detail-button { align-self: flex-start; margin-top: 18px; }
     .back-button { min-height: 38px; }
+    #detail-view .org-band { scroll-margin-top: 12px; }
+    /* garante altura para a barra do programa poder ficar no topo mesmo com poucos itens */
+    #detail-view { min-height: 100vh; }
     .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; color: var(--muted); font-size: 11.5px; }
     .crumbs button { padding: 0; border: 0; background: none; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
     @media (max-width: 900px) {
@@ -483,7 +486,9 @@
         const hash = org ? `#${encodeURIComponent(org)}${prog ? "|" + encodeURIComponent(prog) : ""}` : "";
         history.pushState(null, "", hash || location.pathname + location.search);
       }
-      if (level !== "overview") document.querySelector(".tabs-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      const scrollToEl = sel => { const el = document.querySelector(sel); window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12), behavior: "auto" }); };
+      if (push && level === "org") scrollToEl(".tabs-panel");
+      if (push && level === "detail") scrollToEl("#detail-view .org-band");
     }
 
     function renderTabs() {
